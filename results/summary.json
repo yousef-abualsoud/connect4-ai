@@ -1,0 +1,535 @@
+{
+  "source": {
+    "games": "/home/sirblankston/.zcode/workspace/ad444481-fd90-41d7-a4c8-bc00d6519b4f/data/games.csv",
+    "decisions": "/home/sirblankston/.zcode/workspace/ad444481-fd90-41d7-a4c8-bc00d6519b4f/data/decisions.csv"
+  },
+  "overview": {
+    "games": 300,
+    "depth6": {
+      "wins": 220,
+      "losses": 12,
+      "draws": 68,
+      "win_rate": 0.7333,
+      "score_rate": 0.8467
+    },
+    "timing": {
+      "decisions": 5528,
+      "total_ms": 101928.045,
+      "avg_ms": 18.439,
+      "median_ms": 4.196,
+      "max_ms": 146.35,
+      "avg_nodes": 3175.9,
+      "max_nodes": 25437
+    },
+    "search_score_sign_agreement": {
+      "decisions": 3722,
+      "agree": 2722,
+      "disagree": 1000,
+      "agreement_rate": 0.7313,
+      "positive_scores": 1433,
+      "negative_scores": 2246,
+      "zero_scores": 43,
+      "draw_decisions_excluded": 1806
+    },
+    "static_eval_sign_agreement": {
+      "decisions": 3722,
+      "agree": 2599,
+      "disagree": 1123,
+      "agreement_rate": 0.6983,
+      "positive_scores": 1463,
+      "negative_scores": 1794,
+      "zero_scores": 465,
+      "draw_decisions_excluded": 1806
+    },
+    "by_depth": {
+      "2": {
+        "decisions": 820,
+        "total_ms": 181.116,
+        "avg_ms": 0.221,
+        "median_ms": 0.284,
+        "max_ms": 0.492,
+        "avg_nodes": 38.2,
+        "max_nodes": 57,
+        "search_score_sign_agreement": {
+          "decisions": 631,
+          "agree": 525,
+          "disagree": 106,
+          "agreement_rate": 0.832,
+          "positive_scores": 19,
+          "negative_scores": 570,
+          "zero_scores": 42,
+          "draw_decisions_excluded": 189
+        },
+        "static_eval_sign_agreement": {
+          "decisions": 631,
+          "agree": 470,
+          "disagree": 161,
+          "agreement_rate": 0.7448,
+          "positive_scores": 43,
+          "negative_scores": 521,
+          "zero_scores": 67,
+          "draw_decisions_excluded": 189
+        }
+      },
+      "4": {
+        "decisions": 978,
+        "total_ms": 2432.297,
+        "avg_ms": 2.487,
+        "median_ms": 1.558,
+        "max_ms": 8.422,
+        "avg_nodes": 440.3,
+        "max_nodes": 1471,
+        "search_score_sign_agreement": {
+          "decisions": 789,
+          "agree": 659,
+          "disagree": 130,
+          "agreement_rate": 0.8352,
+          "positive_scores": 44,
+          "negative_scores": 745,
+          "zero_scores": 0,
+          "draw_decisions_excluded": 189
+        },
+        "static_eval_sign_agreement": {
+          "decisions": 789,
+          "agree": 645,
+          "disagree": 144,
+          "agreement_rate": 0.8175,
+          "positive_scores": 65,
+          "negative_scores": 682,
+          "zero_scores": 42,
+          "draw_decisions_excluded": 189
+        }
+      },
+      "6": {
+        "decisions": 3730,
+        "total_ms": 99314.632,
+        "avg_ms": 26.626,
+        "median_ms": 14.29,
+        "max_ms": 146.35,
+        "avg_nodes": 4582.9,
+        "max_nodes": 25437,
+        "search_score_sign_agreement": {
+          "decisions": 2302,
+          "agree": 1538,
+          "disagree": 764,
+          "agreement_rate": 0.6681,
+          "positive_scores": 1370,
+          "negative_scores": 931,
+          "zero_scores": 1,
+          "draw_decisions_excluded": 1428
+        },
+        "static_eval_sign_agreement": {
+          "decisions": 2302,
+          "agree": 1484,
+          "disagree": 818,
+          "agreement_rate": 0.6447,
+          "positive_scores": 1355,
+          "negative_scores": 591,
+          "zero_scores": 356,
+          "draw_decisions_excluded": 1428
+        }
+      }
+    },
+    "unmatched_decisions": 0
+  },
+  "matchups": {
+    "depth6_vs_random": {
+      "games": 100,
+      "depth6": {
+        "wins": 100,
+        "losses": 0,
+        "draws": 0,
+        "win_rate": 1.0,
+        "score_rate": 1.0
+      },
+      "by_color": {
+        "red": {
+          "wins": 50,
+          "losses": 0,
+          "draws": 0
+        },
+        "yellow": {
+          "wins": 50,
+          "losses": 0,
+          "draws": 0
+        }
+      },
+      "avg_moves": 11.56,
+      "avg_game_elapsed_s": 0.2466,
+      "total_game_elapsed_s": 24.6607,
+      "timing": {
+        "decisions": 603,
+        "total_ms": 24650.022,
+        "avg_ms": 40.879,
+        "median_ms": 46.147,
+        "max_ms": 146.35,
+        "avg_nodes": 6842.8,
+        "max_nodes": 24610
+      },
+      "search_score_sign_agreement": {
+        "decisions": 603,
+        "agree": 358,
+        "disagree": 245,
+        "agreement_rate": 0.5937,
+        "positive_scores": 358,
+        "negative_scores": 244,
+        "zero_scores": 1,
+        "draw_decisions_excluded": 0
+      },
+      "static_eval_sign_agreement": {
+        "decisions": 603,
+        "agree": 386,
+        "disagree": 217,
+        "agreement_rate": 0.6401,
+        "positive_scores": 386,
+        "negative_scores": 88,
+        "zero_scores": 129,
+        "draw_decisions_excluded": 0
+      },
+      "by_depth": {
+        "6": {
+          "decisions": 603,
+          "total_ms": 24650.022,
+          "avg_ms": 40.879,
+          "median_ms": 46.147,
+          "max_ms": 146.35,
+          "avg_nodes": 6842.8,
+          "max_nodes": 24610,
+          "search_score_sign_agreement": {
+            "decisions": 603,
+            "agree": 358,
+            "disagree": 245,
+            "agreement_rate": 0.5937,
+            "positive_scores": 358,
+            "negative_scores": 244,
+            "zero_scores": 1,
+            "draw_decisions_excluded": 0
+          },
+          "static_eval_sign_agreement": {
+            "decisions": 603,
+            "agree": 386,
+            "disagree": 217,
+            "agreement_rate": 0.6401,
+            "positive_scores": 386,
+            "negative_scores": 88,
+            "zero_scores": 129,
+            "draw_decisions_excluded": 0
+          }
+        }
+      }
+    },
+    "depth6_vs_greedy": {
+      "games": 100,
+      "depth6": {
+        "wins": 50,
+        "losses": 0,
+        "draws": 50,
+        "win_rate": 0.5,
+        "score_rate": 0.75
+      },
+      "by_color": {
+        "red": {
+          "wins": 50,
+          "losses": 0,
+          "draws": 0
+        },
+        "yellow": {
+          "wins": 0,
+          "losses": 0,
+          "draws": 50
+        }
+      },
+      "avg_moves": 25.5,
+      "avg_game_elapsed_s": 0.2758,
+      "total_game_elapsed_s": 27.5831,
+      "timing": {
+        "decisions": 1300,
+        "total_ms": 27560.885,
+        "avg_ms": 21.201,
+        "median_ms": 6.909,
+        "max_ms": 99.584,
+        "avg_nodes": 3586.0,
+        "max_nodes": 16304
+      },
+      "search_score_sign_agreement": {
+        "decisions": 250,
+        "agree": 100,
+        "disagree": 150,
+        "agreement_rate": 0.4,
+        "positive_scores": 100,
+        "negative_scores": 150,
+        "zero_scores": 0,
+        "draw_decisions_excluded": 1050
+      },
+      "static_eval_sign_agreement": {
+        "decisions": 250,
+        "agree": 100,
+        "disagree": 150,
+        "agreement_rate": 0.4,
+        "positive_scores": 100,
+        "negative_scores": 0,
+        "zero_scores": 150,
+        "draw_decisions_excluded": 1050
+      },
+      "by_depth": {
+        "6": {
+          "decisions": 1300,
+          "total_ms": 27560.885,
+          "avg_ms": 21.201,
+          "median_ms": 6.909,
+          "max_ms": 99.584,
+          "avg_nodes": 3586.0,
+          "max_nodes": 16304,
+          "search_score_sign_agreement": {
+            "decisions": 250,
+            "agree": 100,
+            "disagree": 150,
+            "agreement_rate": 0.4,
+            "positive_scores": 100,
+            "negative_scores": 150,
+            "zero_scores": 0,
+            "draw_decisions_excluded": 1050
+          },
+          "static_eval_sign_agreement": {
+            "decisions": 250,
+            "agree": 100,
+            "disagree": 150,
+            "agreement_rate": 0.4,
+            "positive_scores": 100,
+            "negative_scores": 0,
+            "zero_scores": 150,
+            "draw_decisions_excluded": 1050
+          }
+        }
+      }
+    },
+    "depth6_vs_depth2": {
+      "games": 50,
+      "depth6": {
+        "wins": 38,
+        "losses": 3,
+        "draws": 9,
+        "win_rate": 0.76,
+        "score_rate": 0.85
+      },
+      "by_color": {
+        "red": {
+          "wins": 13,
+          "losses": 3,
+          "draws": 9
+        },
+        "yellow": {
+          "wins": 25,
+          "losses": 0,
+          "draws": 0
+        }
+      },
+      "avg_moves": 33.06,
+      "avg_game_elapsed_s": 0.4466,
+      "total_game_elapsed_s": 22.3318,
+      "timing": {
+        "decisions": 1653,
+        "total_ms": 22315.417,
+        "avg_ms": 13.5,
+        "median_ms": 0.344,
+        "max_ms": 144.962,
+        "avg_nodes": 2378.5,
+        "max_nodes": 25437
+      },
+      "search_score_sign_agreement": {
+        "decisions": 1275,
+        "agree": 971,
+        "disagree": 304,
+        "agreement_rate": 0.7616,
+        "positive_scores": 462,
+        "negative_scores": 771,
+        "zero_scores": 42,
+        "draw_decisions_excluded": 378
+      },
+      "static_eval_sign_agreement": {
+        "decisions": 1275,
+        "agree": 814,
+        "disagree": 461,
+        "agreement_rate": 0.6384,
+        "positive_scores": 399,
+        "negative_scores": 769,
+        "zero_scores": 107,
+        "draw_decisions_excluded": 378
+      },
+      "by_depth": {
+        "2": {
+          "decisions": 820,
+          "total_ms": 181.116,
+          "avg_ms": 0.221,
+          "median_ms": 0.284,
+          "max_ms": 0.492,
+          "avg_nodes": 38.2,
+          "max_nodes": 57,
+          "search_score_sign_agreement": {
+            "decisions": 631,
+            "agree": 525,
+            "disagree": 106,
+            "agreement_rate": 0.832,
+            "positive_scores": 19,
+            "negative_scores": 570,
+            "zero_scores": 42,
+            "draw_decisions_excluded": 189
+          },
+          "static_eval_sign_agreement": {
+            "decisions": 631,
+            "agree": 470,
+            "disagree": 161,
+            "agreement_rate": 0.7448,
+            "positive_scores": 43,
+            "negative_scores": 521,
+            "zero_scores": 67,
+            "draw_decisions_excluded": 189
+          }
+        },
+        "6": {
+          "decisions": 833,
+          "total_ms": 22134.301,
+          "avg_ms": 26.572,
+          "median_ms": 19.828,
+          "max_ms": 144.962,
+          "avg_nodes": 4682.3,
+          "max_nodes": 25437,
+          "search_score_sign_agreement": {
+            "decisions": 644,
+            "agree": 446,
+            "disagree": 198,
+            "agreement_rate": 0.6925,
+            "positive_scores": 443,
+            "negative_scores": 201,
+            "zero_scores": 0,
+            "draw_decisions_excluded": 189
+          },
+          "static_eval_sign_agreement": {
+            "decisions": 644,
+            "agree": 344,
+            "disagree": 300,
+            "agreement_rate": 0.5342,
+            "positive_scores": 356,
+            "negative_scores": 248,
+            "zero_scores": 40,
+            "draw_decisions_excluded": 189
+          }
+        }
+      }
+    },
+    "depth6_vs_depth4": {
+      "games": 50,
+      "depth6": {
+        "wins": 32,
+        "losses": 9,
+        "draws": 9,
+        "win_rate": 0.64,
+        "score_rate": 0.73
+      },
+      "by_color": {
+        "red": {
+          "wins": 25,
+          "losses": 0,
+          "draws": 0
+        },
+        "yellow": {
+          "wins": 7,
+          "losses": 9,
+          "draws": 9
+        }
+      },
+      "avg_moves": 39.44,
+      "avg_game_elapsed_s": 0.5484,
+      "total_game_elapsed_s": 27.4218,
+      "timing": {
+        "decisions": 1972,
+        "total_ms": 27401.721,
+        "avg_ms": 13.895,
+        "median_ms": 3.162,
+        "max_ms": 124.881,
+        "avg_nodes": 2452.6,
+        "max_nodes": 21924
+      },
+      "search_score_sign_agreement": {
+        "decisions": 1594,
+        "agree": 1293,
+        "disagree": 301,
+        "agreement_rate": 0.8112,
+        "positive_scores": 513,
+        "negative_scores": 1081,
+        "zero_scores": 0,
+        "draw_decisions_excluded": 378
+      },
+      "static_eval_sign_agreement": {
+        "decisions": 1594,
+        "agree": 1299,
+        "disagree": 295,
+        "agreement_rate": 0.8149,
+        "positive_scores": 578,
+        "negative_scores": 937,
+        "zero_scores": 79,
+        "draw_decisions_excluded": 378
+      },
+      "by_depth": {
+        "4": {
+          "decisions": 978,
+          "total_ms": 2432.297,
+          "avg_ms": 2.487,
+          "median_ms": 1.558,
+          "max_ms": 8.422,
+          "avg_nodes": 440.3,
+          "max_nodes": 1471,
+          "search_score_sign_agreement": {
+            "decisions": 789,
+            "agree": 659,
+            "disagree": 130,
+            "agreement_rate": 0.8352,
+            "positive_scores": 44,
+            "negative_scores": 745,
+            "zero_scores": 0,
+            "draw_decisions_excluded": 189
+          },
+          "static_eval_sign_agreement": {
+            "decisions": 789,
+            "agree": 645,
+            "disagree": 144,
+            "agreement_rate": 0.8175,
+            "positive_scores": 65,
+            "negative_scores": 682,
+            "zero_scores": 42,
+            "draw_decisions_excluded": 189
+          }
+        },
+        "6": {
+          "decisions": 994,
+          "total_ms": 24969.424,
+          "avg_ms": 25.12,
+          "median_ms": 9.608,
+          "max_ms": 124.881,
+          "avg_nodes": 4432.6,
+          "max_nodes": 21924,
+          "search_score_sign_agreement": {
+            "decisions": 805,
+            "agree": 634,
+            "disagree": 171,
+            "agreement_rate": 0.7876,
+            "positive_scores": 469,
+            "negative_scores": 336,
+            "zero_scores": 0,
+            "draw_decisions_excluded": 189
+          },
+          "static_eval_sign_agreement": {
+            "decisions": 805,
+            "agree": 654,
+            "disagree": 151,
+            "agreement_rate": 0.8124,
+            "positive_scores": 513,
+            "negative_scores": 255,
+            "zero_scores": 37,
+            "draw_decisions_excluded": 189
+          }
+        }
+      }
+    }
+  }
+}

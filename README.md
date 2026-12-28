@@ -23,6 +23,8 @@ verify the engine and evaluation function.
 - CSV logging for games and per-move decisions
 - 20 hand-crafted tactical positions (immediate wins/blocks, forced two-move
   traps, and double-threat defenses)
+- 300-game evaluation tournament with JSON/Markdown summary tables and
+  normalized evaluation-sign agreement
 
 ## Setup
 
@@ -53,6 +55,32 @@ Validate the hand-crafted positions at depths 1, 4, and 6:
 ```bash
 python scripts/validate_positions.py
 ```
+
+Run the 300-game tournament and build the summary tables:
+
+```bash
+python scripts/tournament.py --overwrite
+python scripts/summarize_results.py
+```
+
+## Verification results
+
+Hand-crafted positions: depth 1 solves 11/20, depth 4 solves 20/20, and depth 6
+solves 20/20.
+
+Tournament (300 games, depth-6 perspective):
+
+| Matchup | Games | W | L | D |
+|---|---:|---:|---:|---:|
+| depth-6 vs random | 100 | 100 | 0 | 0 |
+| depth-6 vs greedy | 100 | 50 | 0 | 50 |
+| depth-6 vs depth-2 | 50 | 38 | 3 | 9 |
+| depth-6 vs depth-4 | 50 | 32 | 9 | 9 |
+| **Total** | **300** | **220** | **12** | **68** |
+
+Normalized search-score sign agreement is 73.1% over 3,722 decisive
+decisions, with 1,806 decisions from drawn games excluded and reported
+separately. Full tables are in `results/summary.md` and `results/summary.json`.
 
 ## Project layout
 
