@@ -1,0 +1,18 @@
+[project]
+name = "connect4-ai"
+version = "0.1.0"
+description = "Connect 4 AI course project: negamax, alpha-beta pruning, evaluation, and Pygame UI"
+requires-python = ">=3.11"
+authors = [
+    { name = "Yousef Abu-Al Soud" },
+    { name = "Omar Hirzallah" },
+]
+dependencies = []
+
+[project.optional-dependencies]
+ui = ["pygame-ce>=2.5.9"]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
