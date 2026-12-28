@@ -1,0 +1,779 @@
+{
+  "positions": 20,
+  "depths": {
+    "1": {
+      "passed": 11,
+      "total": 20
+    },
+    "4": {
+      "passed": 20,
+      "total": 20
+    },
+    "6": {
+      "passed": 20,
+      "total": 20
+    }
+  },
+  "results": [
+    {
+      "id": "win_horizontal_red",
+      "name": "Immediate horizontal win for Red",
+      "category": "immediate_win",
+      "min_depth": 1,
+      "depths": {
+        "1": {
+          "best_move": 3,
+          "expected_moves": [
+            3
+          ],
+          "passed": true,
+          "score": 999999,
+          "nodes": 7,
+          "elapsed_s": 7e-05
+        },
+        "4": {
+          "best_move": 3,
+          "expected_moves": [
+            3
+          ],
+          "passed": true,
+          "score": 999999,
+          "nodes": 133,
+          "elapsed_s": 0.000878
+        },
+        "6": {
+          "best_move": 3,
+          "expected_moves": [
+            3
+          ],
+          "passed": true,
+          "score": 999999,
+          "nodes": 1103,
+          "elapsed_s": 0.006569
+        }
+      }
+    },
+    {
+      "id": "win_horizontal_yellow",
+      "name": "Immediate horizontal win for Yellow",
+      "category": "immediate_win",
+      "min_depth": 1,
+      "depths": {
+        "1": {
+          "best_move": 3,
+          "expected_moves": [
+            3
+          ],
+          "passed": true,
+          "score": 999999,
+          "nodes": 7,
+          "elapsed_s": 6.1e-05
+        },
+        "4": {
+          "best_move": 3,
+          "expected_moves": [
+            3
+          ],
+          "passed": true,
+          "score": 999999,
+          "nodes": 7,
+          "elapsed_s": 5.4e-05
+        },
+        "6": {
+          "best_move": 3,
+          "expected_moves": [
+            3
+          ],
+          "passed": true,
+          "score": 999999,
+          "nodes": 7,
+          "elapsed_s": 5.3e-05
+        }
+      }
+    },
+    {
+      "id": "win_vertical_red",
+      "name": "Immediate vertical win for Red",
+      "category": "immediate_win",
+      "min_depth": 1,
+      "depths": {
+        "1": {
+          "best_move": 2,
+          "expected_moves": [
+            2
+          ],
+          "passed": true,
+          "score": 999999,
+          "nodes": 7,
+          "elapsed_s": 5.4e-05
+        },
+        "4": {
+          "best_move": 2,
+          "expected_moves": [
+            2
+          ],
+          "passed": true,
+          "score": 999999,
+          "nodes": 216,
+          "elapsed_s": 0.001351
+        },
+        "6": {
+          "best_move": 2,
+          "expected_moves": [
+            2
+          ],
+          "passed": true,
+          "score": 999999,
+          "nodes": 2817,
+          "elapsed_s": 0.016716
+        }
+      }
+    },
+    {
+      "id": "win_vertical_yellow",
+      "name": "Immediate vertical win for Yellow",
+      "category": "immediate_win",
+      "min_depth": 1,
+      "depths": {
+        "1": {
+          "best_move": 5,
+          "expected_moves": [
+            5
+          ],
+          "passed": true,
+          "score": 999999,
+          "nodes": 7,
+          "elapsed_s": 5.3e-05
+        },
+        "4": {
+          "best_move": 5,
+          "expected_moves": [
+            5
+          ],
+          "passed": true,
+          "score": 999999,
+          "nodes": 34,
+          "elapsed_s": 0.000224
+        },
+        "6": {
+          "best_move": 5,
+          "expected_moves": [
+            5
+          ],
+          "passed": true,
+          "score": 999999,
+          "nodes": 236,
+          "elapsed_s": 0.001441
+        }
+      }
+    },
+    {
+      "id": "win_diagonal_red",
+      "name": "Immediate diagonal win for Red",
+      "category": "immediate_win",
+      "min_depth": 1,
+      "depths": {
+        "1": {
+          "best_move": 3,
+          "expected_moves": [
+            3
+          ],
+          "passed": true,
+          "score": 999999,
+          "nodes": 7,
+          "elapsed_s": 5.1e-05
+        },
+        "4": {
+          "best_move": 3,
+          "expected_moves": [
+            3
+          ],
+          "passed": true,
+          "score": 999999,
+          "nodes": 7,
+          "elapsed_s": 5.2e-05
+        },
+        "6": {
+          "best_move": 3,
+          "expected_moves": [
+            3
+          ],
+          "passed": true,
+          "score": 999999,
+          "nodes": 7,
+          "elapsed_s": 5.3e-05
+        }
+      }
+    },
+    {
+      "id": "win_diagonal_yellow",
+      "name": "Immediate diagonal win for Yellow",
+      "category": "immediate_win",
+      "min_depth": 1,
+      "depths": {
+        "1": {
+          "best_move": 3,
+          "expected_moves": [
+            3
+          ],
+          "passed": true,
+          "score": 999999,
+          "nodes": 7,
+          "elapsed_s": 5e-05
+        },
+        "4": {
+          "best_move": 3,
+          "expected_moves": [
+            3
+          ],
+          "passed": true,
+          "score": 999999,
+          "nodes": 7,
+          "elapsed_s": 5.1e-05
+        },
+        "6": {
+          "best_move": 3,
+          "expected_moves": [
+            3
+          ],
+          "passed": true,
+          "score": 999999,
+          "nodes": 7,
+          "elapsed_s": 5e-05
+        }
+      }
+    },
+    {
+      "id": "block_horizontal_red",
+      "name": "Block Yellow's horizontal threat",
+      "category": "immediate_block",
+      "min_depth": 1,
+      "depths": {
+        "1": {
+          "best_move": 0,
+          "expected_moves": [
+            0
+          ],
+          "passed": true,
+          "score": -3,
+          "nodes": 8,
+          "elapsed_s": 5.6e-05
+        },
+        "4": {
+          "best_move": 0,
+          "expected_moves": [
+            0
+          ],
+          "passed": true,
+          "score": -80,
+          "nodes": 128,
+          "elapsed_s": 0.000802
+        },
+        "6": {
+          "best_move": 0,
+          "expected_moves": [
+            0
+          ],
+          "passed": true,
+          "score": -166,
+          "nodes": 905,
+          "elapsed_s": 0.005508
+        }
+      }
+    },
+    {
+      "id": "block_horizontal_yellow",
+      "name": "Block Red's horizontal threat",
+      "category": "immediate_block",
+      "min_depth": 1,
+      "depths": {
+        "1": {
+          "best_move": 6,
+          "expected_moves": [
+            6
+          ],
+          "passed": true,
+          "score": -3,
+          "nodes": 8,
+          "elapsed_s": 5.5e-05
+        },
+        "4": {
+          "best_move": 6,
+          "expected_moves": [
+            6
+          ],
+          "passed": true,
+          "score": -145,
+          "nodes": 103,
+          "elapsed_s": 0.000646
+        },
+        "6": {
+          "best_move": 6,
+          "expected_moves": [
+            6
+          ],
+          "passed": true,
+          "score": -167,
+          "nodes": 943,
+          "elapsed_s": 0.005709
+        }
+      }
+    },
+    {
+      "id": "block_vertical_red",
+      "name": "Block Yellow's vertical threat",
+      "category": "immediate_block",
+      "min_depth": 1,
+      "depths": {
+        "1": {
+          "best_move": 4,
+          "expected_moves": [
+            4
+          ],
+          "passed": true,
+          "score": 18,
+          "nodes": 8,
+          "elapsed_s": 5.4e-05
+        },
+        "4": {
+          "best_move": 4,
+          "expected_moves": [
+            4
+          ],
+          "passed": true,
+          "score": -83,
+          "nodes": 107,
+          "elapsed_s": 0.000656
+        },
+        "6": {
+          "best_move": 4,
+          "expected_moves": [
+            4
+          ],
+          "passed": true,
+          "score": -177,
+          "nodes": 533,
+          "elapsed_s": 0.003234
+        }
+      }
+    },
+    {
+      "id": "block_vertical_yellow",
+      "name": "Block Red's vertical threat",
+      "category": "immediate_block",
+      "min_depth": 1,
+      "depths": {
+        "1": {
+          "best_move": 2,
+          "expected_moves": [
+            2
+          ],
+          "passed": true,
+          "score": -16,
+          "nodes": 8,
+          "elapsed_s": 5.3e-05
+        },
+        "4": {
+          "best_move": 2,
+          "expected_moves": [
+            2
+          ],
+          "passed": true,
+          "score": -189,
+          "nodes": 99,
+          "elapsed_s": 0.000627
+        },
+        "6": {
+          "best_move": 2,
+          "expected_moves": [
+            2
+          ],
+          "passed": true,
+          "score": -289,
+          "nodes": 836,
+          "elapsed_s": 0.004942
+        }
+      }
+    },
+    {
+      "id": "block_diagonal_red",
+      "name": "Block Yellow's diagonal threat",
+      "category": "immediate_block",
+      "min_depth": 4,
+      "depths": {
+        "1": {
+          "best_move": 4,
+          "expected_moves": [
+            2
+          ],
+          "passed": false,
+          "score": 217,
+          "nodes": 8,
+          "elapsed_s": 5.4e-05
+        },
+        "4": {
+          "best_move": 2,
+          "expected_moves": [
+            2
+          ],
+          "passed": true,
+          "score": 15,
+          "nodes": 148,
+          "elapsed_s": 0.000879
+        },
+        "6": {
+          "best_move": 2,
+          "expected_moves": [
+            2
+          ],
+          "passed": true,
+          "score": 999995,
+          "nodes": 895,
+          "elapsed_s": 0.005205
+        }
+      }
+    },
+    {
+      "id": "block_diagonal_yellow",
+      "name": "Block Red's diagonal threat",
+      "category": "immediate_block",
+      "min_depth": 1,
+      "depths": {
+        "1": {
+          "best_move": 2,
+          "expected_moves": [
+            2
+          ],
+          "passed": true,
+          "score": 149,
+          "nodes": 8,
+          "elapsed_s": 5.2e-05
+        },
+        "4": {
+          "best_move": 2,
+          "expected_moves": [
+            2
+          ],
+          "passed": true,
+          "score": -16,
+          "nodes": 114,
+          "elapsed_s": 0.000672
+        },
+        "6": {
+          "best_move": 2,
+          "expected_moves": [
+            2
+          ],
+          "passed": true,
+          "score": 62,
+          "nodes": 815,
+          "elapsed_s": 0.004637
+        }
+      }
+    },
+    {
+      "id": "trap_fork_red_short",
+      "name": "Red two-move fork",
+      "category": "forced_trap",
+      "min_depth": 4,
+      "depths": {
+        "1": {
+          "best_move": 2,
+          "expected_moves": [
+            4
+          ],
+          "passed": false,
+          "score": 324,
+          "nodes": 8,
+          "elapsed_s": 5.4e-05
+        },
+        "4": {
+          "best_move": 4,
+          "expected_moves": [
+            4
+          ],
+          "passed": true,
+          "score": 999997,
+          "nodes": 416,
+          "elapsed_s": 0.002558
+        },
+        "6": {
+          "best_move": 4,
+          "expected_moves": [
+            4
+          ],
+          "passed": true,
+          "score": 999997,
+          "nodes": 2797,
+          "elapsed_s": 0.016994
+        }
+      }
+    },
+    {
+      "id": "trap_fork_yellow",
+      "name": "Yellow two-move fork (opening trap)",
+      "category": "forced_trap",
+      "min_depth": 4,
+      "depths": {
+        "1": {
+          "best_move": 5,
+          "expected_moves": [
+            3
+          ],
+          "passed": false,
+          "score": 236,
+          "nodes": 8,
+          "elapsed_s": 4.9e-05
+        },
+        "4": {
+          "best_move": 3,
+          "expected_moves": [
+            3
+          ],
+          "passed": true,
+          "score": 999997,
+          "nodes": 563,
+          "elapsed_s": 0.003289
+        },
+        "6": {
+          "best_move": 3,
+          "expected_moves": [
+            3
+          ],
+          "passed": true,
+          "score": 999997,
+          "nodes": 439,
+          "elapsed_s": 0.002998
+        }
+      }
+    },
+    {
+      "id": "trap_fork_yellow_long",
+      "name": "Yellow two-move fork (crowded board)",
+      "category": "forced_trap",
+      "min_depth": 4,
+      "depths": {
+        "1": {
+          "best_move": 4,
+          "expected_moves": [
+            2
+          ],
+          "passed": false,
+          "score": 272,
+          "nodes": 8,
+          "elapsed_s": 5e-05
+        },
+        "4": {
+          "best_move": 2,
+          "expected_moves": [
+            2
+          ],
+          "passed": true,
+          "score": 999997,
+          "nodes": 441,
+          "elapsed_s": 0.002637
+        },
+        "6": {
+          "best_move": 2,
+          "expected_moves": [
+            2
+          ],
+          "passed": true,
+          "score": 999997,
+          "nodes": 1233,
+          "elapsed_s": 0.007353
+        }
+      }
+    },
+    {
+      "id": "trap_fork_red_long",
+      "name": "Red two-move fork (crowded board)",
+      "category": "forced_trap",
+      "min_depth": 4,
+      "depths": {
+        "1": {
+          "best_move": 4,
+          "expected_moves": [
+            2
+          ],
+          "passed": false,
+          "score": 426,
+          "nodes": 8,
+          "elapsed_s": 5.2e-05
+        },
+        "4": {
+          "best_move": 2,
+          "expected_moves": [
+            2
+          ],
+          "passed": true,
+          "score": 999997,
+          "nodes": 471,
+          "elapsed_s": 0.002782
+        },
+        "6": {
+          "best_move": 2,
+          "expected_moves": [
+            2
+          ],
+          "passed": true,
+          "score": 999997,
+          "nodes": 1449,
+          "elapsed_s": 0.008931
+        }
+      }
+    },
+    {
+      "id": "defend_fork_yellow",
+      "name": "Yellow prevents Red's bottom-row fork",
+      "category": "double_threat_defense",
+      "min_depth": 4,
+      "depths": {
+        "1": {
+          "best_move": 2,
+          "expected_moves": [
+            3
+          ],
+          "passed": false,
+          "score": 4,
+          "nodes": 8,
+          "elapsed_s": 5.2e-05
+        },
+        "4": {
+          "best_move": 3,
+          "expected_moves": [
+            3
+          ],
+          "passed": true,
+          "score": -29,
+          "nodes": 522,
+          "elapsed_s": 0.003152
+        },
+        "6": {
+          "best_move": 3,
+          "expected_moves": [
+            3
+          ],
+          "passed": true,
+          "score": -33,
+          "nodes": 4549,
+          "elapsed_s": 0.02694
+        }
+      }
+    },
+    {
+      "id": "defend_fork_red",
+      "name": "Red prevents Yellow's bottom-row fork",
+      "category": "double_threat_defense",
+      "min_depth": 4,
+      "depths": {
+        "1": {
+          "best_move": 4,
+          "expected_moves": [
+            5
+          ],
+          "passed": false,
+          "score": 16,
+          "nodes": 8,
+          "elapsed_s": 5e-05
+        },
+        "4": {
+          "best_move": 5,
+          "expected_moves": [
+            5
+          ],
+          "passed": true,
+          "score": -12,
+          "nodes": 978,
+          "elapsed_s": 0.005958
+        },
+        "6": {
+          "best_move": 5,
+          "expected_moves": [
+            5
+          ],
+          "passed": true,
+          "score": -15,
+          "nodes": 11572,
+          "elapsed_s": 0.069757
+        }
+      }
+    },
+    {
+      "id": "defend_fork_red_center",
+      "name": "Red blocks Yellow's central fork",
+      "category": "double_threat_defense",
+      "min_depth": 4,
+      "depths": {
+        "1": {
+          "best_move": 3,
+          "expected_moves": [
+            4
+          ],
+          "passed": false,
+          "score": 4,
+          "nodes": 8,
+          "elapsed_s": 5.7e-05
+        },
+        "4": {
+          "best_move": 4,
+          "expected_moves": [
+            4
+          ],
+          "passed": true,
+          "score": -32,
+          "nodes": 637,
+          "elapsed_s": 0.003868
+        },
+        "6": {
+          "best_move": 4,
+          "expected_moves": [
+            4
+          ],
+          "passed": true,
+          "score": -44,
+          "nodes": 6756,
+          "elapsed_s": 0.042541
+        }
+      }
+    },
+    {
+      "id": "defend_fork_yellow_center",
+      "name": "Yellow blocks Red's central fork",
+      "category": "double_threat_defense",
+      "min_depth": 4,
+      "depths": {
+        "1": {
+          "best_move": 3,
+          "expected_moves": [
+            1
+          ],
+          "passed": false,
+          "score": 6,
+          "nodes": 8,
+          "elapsed_s": 4.8e-05
+        },
+        "4": {
+          "best_move": 1,
+          "expected_moves": [
+            1
+          ],
+          "passed": true,
+          "score": -52,
+          "nodes": 699,
+          "elapsed_s": 0.004137
+        },
+        "6": {
+          "best_move": 1,
+          "expected_moves": [
+            1
+          ],
+          "passed": true,
+          "score": -47,
+          "nodes": 7044,
+          "elapsed_s": 0.041955
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+[
+  {
+    "id": "win_horizontal_red",
+    "name": "Immediate horizontal win for Red",
+    "category": "immediate_win",
+    "moves": [0, 0, 1, 1, 2, 2],
+    "expected_moves": [3],
+    "min_depth": 1,
+    "description": "Red completes four in a row on the bottom row."
+  },
+  {
+    "id": "win_horizontal_yellow",
+    "name": "Immediate horizontal win for Yellow",
+    "category": "immediate_win",
+    "moves": [0, 6, 0, 5, 1, 4, 2],
+    "expected_moves": [3],
+    "min_depth": 1,
+    "description": "Yellow completes four in a row on the bottom row."
+  },
+  {
+    "id": "win_vertical_red",
+    "name": "Immediate vertical win for Red",
+    "category": "immediate_win",
+    "moves": [2, 0, 2, 1, 2, 6],
+    "expected_moves": [2],
+    "min_depth": 1,
+    "description": "Red completes a vertical four in column 2."
+  },
+  {
+    "id": "win_vertical_yellow",
+    "name": "Immediate vertical win for Yellow",
+    "category": "immediate_win",
+    "moves": [0, 5, 1, 5, 6, 5, 2],
+    "expected_moves": [5],
+    "min_depth": 1,
+    "description": "Yellow completes a vertical four in column 5."
+  },
+  {
+    "id": "win_diagonal_red",
+    "name": "Immediate diagonal win for Red",
+    "category": "immediate_win",
+    "moves": [0, 1, 1, 2, 5, 2, 2, 3, 6, 3, 5, 3],
+    "expected_moves": [3],
+    "min_depth": 1,
+    "description": "Red completes the rising diagonal through columns 0 to 3."
+  },
+  {
+    "id": "win_diagonal_yellow",
+    "name": "Immediate diagonal win for Yellow",
+    "category": "immediate_win",
+    "moves": [5, 0, 1, 1, 2, 4, 2, 2, 3, 6, 3, 4, 3],
+    "expected_moves": [3],
+    "min_depth": 1,
+    "description": "Yellow completes the rising diagonal through columns 0 to 3."
+  },
+  {
+    "id": "block_horizontal_red",
+    "name": "Block Yellow's horizontal threat",
+    "category": "immediate_block",
+    "moves": [4, 1, 6, 2, 5, 3],
+    "expected_moves": [0],
+    "min_depth": 1,
+    "description": "Yellow threatens the bottom-left cell; Red must block column 0."
+  },
+  {
+    "id": "block_horizontal_yellow",
+    "name": "Block Red's horizontal threat",
+    "category": "immediate_block",
+    "moves": [3, 2, 4, 0, 5, 1, 0],
+    "expected_moves": [6],
+    "min_depth": 1,
+    "description": "Red threatens the bottom-right cell; Yellow must block column 6."
+  },
+  {
+    "id": "block_vertical_red",
+    "name": "Block Yellow's vertical threat",
+    "category": "immediate_block",
+    "moves": [0, 4, 1, 4, 6, 4],
+    "expected_moves": [4],
+    "min_depth": 1,
+    "description": "Yellow has three stacked discs in column 4; Red must block column 4."
+  },
+  {
+    "id": "block_vertical_yellow",
+    "name": "Block Red's vertical threat",
+    "category": "immediate_block",
+    "moves": [2, 0, 2, 1, 2, 6, 5],
+    "expected_moves": [2],
+    "min_depth": 1,
+    "description": "Red has three stacked discs in column 2; Yellow must block column 2."
+  },
+  {
+    "id": "block_diagonal_red",
+    "name": "Block Yellow's diagonal threat",
+    "category": "immediate_block",
+    "moves": [6, 3, 1, 0, 4, 3, 3, 2, 2, 1, 4, 3],
+    "expected_moves": [2],
+    "min_depth": 4,
+    "description": "Yellow threatens a diagonal four through column 2; depth 1 prefers a center move instead."
+  },
+  {
+    "id": "block_diagonal_yellow",
+    "name": "Block Red's diagonal threat",
+    "category": "immediate_block",
+    "moves": [6, 1, 2, 4, 4, 3, 2, 3, 0, 6, 5, 6, 3, 2, 1],
+    "expected_moves": [2],
+    "min_depth": 1,
+    "description": "Red threatens a diagonal four through column 2; Yellow must block column 2."
+  },
+  {
+    "id": "trap_fork_red_short",
+    "name": "Red two-move fork",
+    "category": "forced_trap",
+    "moves": [4, 3, 3, 5, 2, 1, 2, 0],
+    "expected_moves": [4],
+    "min_depth": 4,
+    "description": "Red plays column 4 to create two winning threats on row 1; depth 1 chooses a different move."
+  },
+  {
+    "id": "trap_fork_yellow",
+    "name": "Yellow two-move fork (opening trap)",
+    "category": "forced_trap",
+    "moves": [2, 1, 3, 0, 0, 1, 4, 5, 2, 1, 6, 2, 1, 6, 5, 0, 2],
+    "expected_moves": [3],
+    "min_depth": 4,
+    "description": "Yellow plays column 3 to force an unavoidable win on the following move."
+  },
+  {
+    "id": "trap_fork_yellow_long",
+    "name": "Yellow two-move fork (crowded board)",
+    "category": "forced_trap",
+    "moves": [3, 0, 0, 2, 1, 1, 3, 4, 2, 0, 6, 3, 6, 4, 3, 5, 3],
+    "expected_moves": [2],
+    "min_depth": 4,
+    "description": "Yellow plays column 2 to set up a double threat that depth 4 and 6 both find."
+  },
+  {
+    "id": "trap_fork_red_long",
+    "name": "Red two-move fork (crowded board)",
+    "category": "forced_trap",
+    "moves": [3, 1, 6, 5, 0, 3, 5, 0, 3, 2, 2, 1, 4, 4, 1, 6],
+    "expected_moves": [2],
+    "min_depth": 4,
+    "description": "Red plays column 2 to create a forced win one move later."
+  },
+  {
+    "id": "defend_fork_yellow",
+    "name": "Yellow prevents Red's bottom-row fork",
+    "category": "double_threat_defense",
+    "moves": [1, 1, 2],
+    "expected_moves": [3],
+    "min_depth": 4,
+    "description": "Red threatens to play column 3 and fork at columns 0 and 4; Yellow must block column 3."
+  },
+  {
+    "id": "defend_fork_red",
+    "name": "Red prevents Yellow's bottom-row fork",
+    "category": "double_threat_defense",
+    "moves": [1, 3, 3, 4],
+    "expected_moves": [5],
+    "min_depth": 4,
+    "description": "Yellow threatens to play column 5 and fork at columns 2 and 6; Red must block column 5."
+  },
+  {
+    "id": "defend_fork_red_center",
+    "name": "Red blocks Yellow's central fork",
+    "category": "double_threat_defense",
+    "moves": [0, 5, 5, 3],
+    "expected_moves": [4],
+    "min_depth": 4,
+    "description": "Yellow threatens a fork through column 4; Red must play column 4."
+  },
+  {
+    "id": "defend_fork_yellow_center",
+    "name": "Yellow blocks Red's central fork",
+    "category": "double_threat_defense",
+    "moves": [2, 2, 3],
+    "expected_moves": [1],
+    "min_depth": 4,
+    "description": "Red threatens a fork through column 1 or 4; Yellow must play column 1."
+  }
+]
