@@ -10,7 +10,7 @@ alpha–beta pruning and a hand-written evaluation function. The AI does not
 learn from data; logged games and hand-crafted positions are used only to
 verify the engine and evaluation function.
 
-## Implemented so far
+## Features
 
 - Bitboard-backed 7×6 board with legal moves, make/unmake, and win/draw detection
 - Negamax + alpha–beta search with move ordering: immediate win, immediate block,
@@ -82,6 +82,13 @@ Normalized search-score sign agreement is 73.1% over 3,722 decisive
 decisions, with 1,806 decisions from drawn games excluded and reported
 separately. Full tables are in `results/summary.md` and `results/summary.json`.
 
+## Documentation
+
+- [Final report](report/report.pdf) — source in `report/report.tex`
+- [Presentation slides](slides/slides.pdf) — source in `slides/slides.tex`
+- [Demo guide](docs/DEMO.md)
+- [Tournament summary tables](results/summary.md)
+
 ## Project layout
 
 - `connect4/` — board, evaluation, search, players, game runner, logging, positions, UI
@@ -89,7 +96,9 @@ separately. Full tables are in `results/summary.md` and `results/summary.json`.
 - `tests/` — unit, differential, search, evaluation, position, logging, and UI tests
 - `data/` — hand-crafted positions and generated game logs
 - `results/` — tournament summaries and tables
-- `report/`, `slides/` — final report and presentation
+- `report/` — LaTeX report, compiled PDF, and UI screenshot
+- `slides/` — beamer slides and compiled PDF
+- `docs/` — demo guide
 
 ## Authorship note
 

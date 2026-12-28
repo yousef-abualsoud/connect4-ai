@@ -1,0 +1,331 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+
+\graphicspath{{../report/assets/}}
+\usetheme{Madrid}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+
+\title[Connect 4 AI]{Connect 4 AI}
+\subtitle{Phase 3 Final Presentation}
+\author[Abu-Al Soud \& Hirzallah]{\texorpdfstring{Yousef Abu-Al Soud (202310168) \\ Omar Hirzallah (202420158)}{Yousef Abu-Al Soud and Omar Hirzallah}}
+\institute[University of Petra]{University of Petra \\ Artificial Intelligence (606360) \\ First Semester 2026/2027 \\ Instructor: Dr.\ Bassam Haddad}
+\date{December 28, 2026}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \begin{enumerate}
+    \item Problem, objectives, and architecture
+    \item Rules engine and negamax search
+    \item Move ordering improvement and evaluation function
+    \item Pygame interface, logging, and verification data
+    \item Hand-crafted positions and 300-game tournament
+    \item Evaluation-sign agreement, timing, and conclusions
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Problem and Objectives}
+  \begin{itemize}
+    \item Connect 4: $7 \times 6$ board, gravity, four-in-a-row wins.
+    \item Classical game-tree search, not machine learning:
+          negamax + alpha--beta + hand-written evaluation.
+    \item Phase 3 deliverables:
+      \begin{itemize}
+        \item bitboard rules engine and search with difficulty levels 1/4/6;
+        \item 69-window evaluation with configurable center bonus;
+        \item Pygame UI with an AI thinking panel;
+        \item CSV logging, 20 tactical positions, 300-game tournament;
+        \item report, slides, and reproducible scripts.
+      \end{itemize}
+    \item Verification data is evaluation-only; no training is performed.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Architecture}
+  \scriptsize
+  \begin{tabular}{p{0.34\textwidth}p{0.60\textwidth}}
+    \toprule
+    Module & Responsibility \\
+    \midrule
+    \texttt{connect4/board.py} & Bitboard board, legal moves, make/unmake, win/draw \\
+    \texttt{connect4/evaluate.py} & 69 windows, weights, configurable center bonus \\
+    \texttt{connect4/search.py} & Negamax + alpha--beta, move ordering, stats \\
+    \texttt{connect4/players.py} & Random, greedy, and AI players; depths 1/4/6 \\
+    \texttt{connect4/game.py} & Headless game runner and records \\
+    \texttt{connect4/game\_log.py} & CSV logging for games and decisions \\
+    \texttt{connect4/positions.py} & Hand-crafted position loader/validator \\
+    \texttt{connect4/ui.py}, \texttt{main.py} & Pygame interface and entry point \\
+    \texttt{scripts/} & Validation, screenshot, tournament, summary \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Rules Engine: Bitboard}
+  \begin{itemize}
+    \item Seven bits per column: six playable rows + sentinel bit.
+    \item \texttt{position}: stones of player to move; \texttt{mask}: all stones.
+    \item Legal move per column:
+      \[
+        \texttt{move} = (\texttt{mask} + \texttt{BOTTOM\_MASK}[c]) \;\&\; \texttt{COLUMN\_MASK}[c].
+      \]
+    \item Make/undo with XOR updates; move history stores $(c,\texttt{move})$.
+    \item Win detection with shifts 1, 7, 6, 8 (vertical, horizontal, diagonals).
+    \item Differential testing: 200 random games against an independent naive
+          $6 \times 7$ grid implementation, checked after every move.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Search: Negamax + Alpha--Beta}
+  \begin{itemize}
+    \item Fixed-depth negamax with alpha--beta pruning.
+    \item Scores are from the side to move.
+    \item Terminal win: $\texttt{WIN\_SCORE} - \texttt{plies}$, with
+          $\texttt{WIN\_SCORE} = 1{,}000{,}000$; draw $= 0$.
+    \item Difficulty: Easy $= 1$ ply, Medium $= 4$ plies, Hard $= 6$ plies.
+    \item Root returns exact scores for the UI; tie-breaking is center-first or
+          seeded random (tournament uses seeded random).
+    \item Records best move, score, root scores, nodes, leaves, cutoffs, time.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Move Ordering: Improvement over Phase 2}
+  \begin{block}{Implemented order}
+    \begin{enumerate}
+      \item immediate winning moves;
+      \item immediate blocks of the opponent's win;
+      \item remaining moves center-first: $(3,2,4,1,5,0,6)$.
+    \end{enumerate}
+  \end{block}
+  \begin{itemize}
+    \item Phase 2 outline placed center-first ordering first.
+    \item Tactical moves are the most likely best moves or refutations; searching
+          them first raises alpha sooner and produces more beta cutoffs.
+    \item Ordering affects speed, never the minimax value.
+    \item Tests verify ordering and compare search values with plain minimax.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Evaluation Function}
+  \begin{itemize}
+    \item 69 four-cell windows: 24 horizontal, 21 vertical, 24 diagonal.
+    \item Mixed/blocked windows score $0$.
+  \end{itemize}
+  \begin{center}
+    \small
+    \begin{tabular}{lc}
+      \toprule
+      Pattern & Weight \\
+      \midrule
+      3 own + 1 empty & $+100$ \\
+      3 opponent + 1 empty & $-120$ \\
+      2 own + 2 empty & $+10$ \\
+      2 opponent + 2 empty & $-12$ \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Center bonus: $+3$ per own disc, $-3$ per opponent disc, applied to
+          zero-indexed columns $(2,3,4)$.
+    \item Corrects Phase 2's ``four middle columns'': a 7-column board has three
+          symmetric middle columns; the set is configurable.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Pygame Interface}
+  \begin{columns}
+    \begin{column}{0.62\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{ui_screenshot.png}
+    \end{column}
+    \begin{column}{0.36\textwidth}
+      \small
+      \begin{itemize}
+        \item Click-to-drop, hover highlight, last-move ring.
+        \item Easy / Medium / Hard buttons, New Game.
+        \item AI thinking panel: depth, best move, score, nodes, cutoffs,
+              time, static eval, root scores.
+        \item Human is Red; AI is Yellow.
+        \item Games and decisions logged to CSV.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Verification Data and Hand-Crafted Positions}
+  \begin{itemize}
+    \item 20 positions in \texttt{data/handcrafted\_positions.json}:
+          6 immediate wins, 6 immediate blocks, 4 forced two-move traps,
+          4 double-threat defenses.
+    \item Nine positions require depth $4+$; all fail at depth 1 and pass at
+          depths 4 and 6.
+    \item The 300 tournament games and 20 positions fulfill the Phase 1/2
+          verification-dataset role: \textbf{evaluation-only, never used for
+          training}.
+  \end{itemize}
+  \begin{center}
+    \small
+    \begin{tabular}{lcccc}
+      \toprule
+      Category & Cases & Depth 1 & Depth 4 & Depth 6 \\
+      \midrule
+      Immediate win & 6 & 6 & 6 & 6 \\
+      Immediate block & 6 & 5 & 6 & 6 \\
+      Forced trap/fork & 4 & 0 & 4 & 4 \\
+      Double-threat defense & 4 & 0 & 4 & 4 \\
+      \midrule
+      Total & 20 & 11 & 20 & 20 \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+\end{frame}
+
+\begin{frame}{Tournament Setup}
+  \begin{itemize}
+    \item 300 games total:
+      \begin{itemize}
+        \item 100 depth-6 vs random;
+        \item 100 depth-6 vs greedy (win, else block, else center-first);
+        \item 50 depth-6 vs depth-2;
+        \item 50 depth-6 vs depth-4.
+      \end{itemize}
+    \item Empty-board starts; depth 6 alternates colors (Red in odd games,
+          Yellow in even games).
+    \item Seeded random tie-breaking (seed 2026) for reproducibility.
+    \item Logged to \texttt{data/games.csv} and \texttt{data/decisions.csv};
+          summary in \texttt{results/summary.json} and
+          \texttt{results/summary.md}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Tournament Results (Depth-6 Perspective)}
+  \begin{center}
+    \small
+    \begin{tabular}{lrrrrrr}
+      \toprule
+      Opponent & Games & W & L & D & Win\% & Score\% \\
+      \midrule
+      Random  & 100 & 100 & 0 & 0 & 100.0 & 100.0 \\
+      Greedy  & 100 & 50 & 0 & 50 & 50.0 & 75.0 \\
+      Depth 2 & 50 & 38 & 3 & 9 & 76.0 & 85.0 \\
+      Depth 4 & 50 & 32 & 9 & 9 & 64.0 & 73.0 \\
+      \midrule
+      Total & 300 & 220 & 12 & 68 & 73.3 & 84.7 \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Depth 6 beats depth 4 $32$--$9$--$9$ and depth 2 $38$--$3$--$9$.
+    \item Greedy: all 50 wins as Red, all 50 draws as Yellow (initiative effect).
+    \item Score\% $= (W + 0.5D)/G$; depth-6 perspective.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Evaluation-Sign Agreement}
+  \begin{itemize}
+    \item Scores are side-to-move. Normalize against mover's eventual outcome:
+          win $= +1$, loss $= -1$.
+    \item Draws excluded from primary rate and bucketed separately; zero score
+          counts as disagreement.
+    \item Overall: search score 73.1\% (2,722/3,722), static eval 69.8\%
+          (2,599/3,722); 1,806 draw decisions excluded.
+  \end{itemize}
+  \begin{center}
+    \small
+    \begin{tabular}{lrrrr}
+      \toprule
+      Scope & Decisive & Agree & Search rate & Draw excl. \\
+      \midrule
+      vs Random  & 603  & 358  & 59.4\% & 0 \\
+      vs Greedy  & 250  & 100  & 40.0\% & 1,050 \\
+      vs Depth 2 & 1,275 & 971 & 76.2\% & 378 \\
+      vs Depth 4 & 1,594 & 1,293 & 81.1\% & 378 \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Greedy: AI sees negative scores early, then finds a forced win after
+          greedy's mistake (e.g., $-6,-20,-30,999997,999999$).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Timing and Search Statistics}
+  \begin{center}
+    \small
+    \begin{tabular}{rrrrrrr}
+      \toprule
+      Depth & AI moves & Avg ms & Median ms & Max ms & Avg nodes & Max nodes \\
+      \midrule
+      2 & 820 & 0.2 & 0.3 & 0.5 & 38.2 & 57 \\
+      4 & 978 & 2.5 & 1.6 & 8.4 & 440.3 & 1,471 \\
+      6 & 3,730 & 26.6 & 14.3 & 146.3 & 4,582.9 & 25,437 \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Depth 6 stays comfortably interactive in the Pygame UI.
+    \item Depth-6 average by matchup: random 40.9\,ms, greedy 21.2\,ms,
+          depth 2 26.6\,ms, depth 4 25.1\,ms.
+    \item 57 automated tests pass, including 200-game differential parity.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Discussion and Limitations}
+  \begin{itemize}
+    \item Move ordering is tactical-first, improving alpha--beta pruning over
+          the Phase 2 center-first outline.
+    \item Center bonus on columns $(2,3,4)$ matches the true 7-column geometry
+          and stays configurable.
+    \item Hand-written, fixed-depth evaluation: no transposition table,
+          iterative deepening, opening book, or threat-space search.
+    \item Depth 6 still loses 9 and draws 9 against depth 4; 50-game samples
+          have variance.
+    \item Greedy draws when moving first; depth 6 wins every game as Red.
+    \item Sign agreement is a diagnostic of score calibration, not a direct
+          strength measure.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Conclusion and Future Work}
+  \begin{itemize}
+    \item Complete Connect 4 AI: bitboard engine, negamax + alpha--beta,
+          69-window evaluation, Pygame UI, CSV logging.
+    \item 20/20 hand-crafted positions solved at depths 4 and 6 (11/20 at depth 1).
+    \item 300-game tournament: depth 6 records $220$--$12$--$68$, including
+          $32$--$9$--$9$ against depth 4.
+    \item Future work: transposition table, iterative deepening/time control,
+          killer/history ordering, opening book, threat-space search, UI polish.
+  \end{itemize}
+  \begin{block}{Reproduce}
+    \scriptsize
+    \texttt{python -m pytest -q} \quad
+    \texttt{python scripts/validate\_positions.py} \\
+    \texttt{python scripts/tournament.py --overwrite} \quad
+    \texttt{python scripts/summarize\_results.py}
+  \end{block}
+\end{frame}
+
+\begin{frame}{Thank You}
+  \centering
+  \Large Questions?
+  \vspace{1em}
+
+  \normalsize
+  Yousef Abu-Al Soud (202310168) \quad Omar Hirzallah (202420158) \\[0.5em]
+  University of Petra --- Artificial Intelligence (606360) \\
+  Instructor: Dr.\ Bassam Haddad
+\end{frame}
+
+\end{document}
