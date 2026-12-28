@@ -8,6 +8,12 @@ from typing import Callable, Protocol
 from connect4.board import CENTER_ORDER, Board
 from connect4.search import DEFAULT_EVALUATE, SearchResult, search
 
+DIFFICULTY_LEVELS: dict[str, int] = {
+    "easy": 1,
+    "medium": 4,
+    "hard": 6,
+}
+
 
 class Player(Protocol):
     name: str
@@ -77,6 +83,28 @@ class AIPlayer:
         self.rng = rng
         self.last_result: SearchResult | None = None
         self.last_static_eval: int | None = None
+
+    @classmethod
+    def from_difficulty(
+        cls,
+        difficulty: str,
+        *,
+        evaluate_fn: Callable[[Board], int] | None = None,
+        tie_break: str = "center",
+        rng: random.Random | None = None,
+    ) -> "AIPlayer":
+        """Create a player from the easy/medium/hard difficulty names."""
+
+        key = difficulty.lower()
+        if key not in DIFFICULTY_LEVELS:
+            choices = ", ".join(sorted(DIFFICULTY_LEVELS))
+            raise ValueError(f"unknown difficulty {difficulty!r}; choose from {choices}")
+        return cls(
+            DIFFICULTY_LEVELS[key],
+            evaluate_fn=evaluate_fn,
+            tie_break=tie_break,
+            rng=rng,
+        )
 
     def choose_move(self, board: Board, rng: random.Random | None = None) -> int:
         evaluator = self.evaluate_fn or DEFAULT_EVALUATE

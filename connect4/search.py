@@ -25,6 +25,7 @@ from connect4.board import (
     COLUMN_MASK,
     Board,
 )
+from connect4.evaluate import evaluate as window_evaluate
 
 WIN_SCORE = 1_000_000
 INF = 10**9
@@ -49,8 +50,8 @@ def baseline_evaluate(board: Board) -> int:
     return score
 
 
-# Rebound in Milestone 3 when the full evaluator is available.
-DEFAULT_EVALUATE: Callable[[Board], int] = baseline_evaluate
+# Milestone 3 replaces the baseline heuristic with the 69-window evaluator.
+DEFAULT_EVALUATE: Callable[[Board], int] = window_evaluate
 
 
 @dataclass
