@@ -84,9 +84,6 @@ separately. Full tables are in `results/summary.md` and `results/summary.json`.
 
 ## Documentation
 
-- [Final report](report/report.pdf) — source in `report/report.tex`
-- [Presentation slides](slides/slides.pdf) — source in `slides/slides.tex`
-- [Demo guide](docs/DEMO.md)
 - [Tournament summary tables](results/summary.md)
 
 ## Project layout
@@ -96,9 +93,6 @@ separately. Full tables are in `results/summary.md` and `results/summary.json`.
 - `tests/` — unit, differential, search, evaluation, position, logging, and UI tests
 - `data/` — hand-crafted positions and generated game logs
 - `results/` — tournament summaries and tables
-- `report/` — LaTeX report, compiled PDF, and UI screenshot
-- `slides/` — beamer slides and compiled PDF
-- `docs/` — demo guide
 
 ## Authorship note
 
