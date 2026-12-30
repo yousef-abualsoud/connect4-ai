@@ -96,6 +96,6 @@ separately. Full tables are in `results/summary.md` and `results/summary.json`.
 
 ## Authorship note
 
-The project is hosted in the private repository
+The project is hosted in the public repository
 `yousef-abualsoud/connect4-ai`. The report and project contributors remain
 Yousef Abu-Al Soud and Omar Hirzallah, as listed in Phase 2.
